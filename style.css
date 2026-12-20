@@ -125,11 +125,12 @@ h1 [lang=zh-CN] { font-weight:500; color:var(--muted); font-size:.51em; letter-s
 .separator { margin:0 4px; color:var(--muted) }
 p { color:var(--text); text-wrap:pretty }
 .introduction { display:grid; gap:10px; font-size:16.5px; line-height:1.63 }
+.introduction p { text-align:justify; text-align-last:left }
 .introduction p.en {
-  text-align:justify; text-align-last:left;
   -webkit-hyphens:auto; hyphens:auto; hyphenate-limit-chars:10 4 4;
 }
-.introduction a,.introduction time,.introduction .advisor,.introduction [lang=en] { white-space:nowrap }
+.introduction a,.introduction time,.introduction .advisor { white-space:nowrap }
+.introduction p.zh [lang=en] { hyphens:none }
 :root[lang=zh-CN] p:not([lang=en]) { line-height:1.84 }
 .join-link { display:inline-flex; align-items:center; gap:7px; margin-top:14px; font-size:15px; font-weight:500 }
 .join-link svg { width:17px; transition:transform .18s ease }
@@ -361,6 +362,7 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:16px; margin:15px 0;
   .tools button,#language { width:35px; height:28px }
   .glass-nav a { font-size:12px }
   main { padding-top:112px }
+  .introduction p.zh { letter-spacing:-.01em }
   h1 { font-size:30px }
   .funding-terms .period { font-family:inherit; font-variant-numeric:tabular-nums }
   .filters button { padding:0 8px }
