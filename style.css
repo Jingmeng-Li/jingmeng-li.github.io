@@ -143,6 +143,8 @@ h3,strong { font-weight:600 }
 .topics article { padding:11px 0; border-bottom:1px solid var(--line); display:grid; grid-template-columns:29% 1fr; gap:2%; align-items:baseline }
 .topics h3 { font-size:16px; font-weight:500 }
 .topics p { font-size:15.5px }
+.supervision { display:block; margin-top:4px; color:var(--muted); font-size:14px }
+.supervision a { white-space:nowrap; font-weight:500 }
 .pub-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px }
 .filters { padding:4px; font-size:13px; box-shadow:none }
 .filters button { height:31px; padding-inline:14px; font-size:13px }
