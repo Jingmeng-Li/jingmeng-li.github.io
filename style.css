@@ -1,0 +1,387 @@
+/* Adapted from Rongsheng Wang's glass header, profile and reading layout.
+   https://github.com/w-r-s/w-r-s.github.io/blob/main/assets/academic-glass.css
+   Outfit variable typeface, see assets/Outfit-OFL.txt. */
+@font-face {
+  font-family: Outfit;
+  src: url("assets/outfit-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --page:#fff;
+  --ink:#14232f;
+  --text:#384a58;
+  --muted:#526877;
+  --link:#11618a;
+  --accent:#1276a0;
+  --line:rgba(35,72,93,.15);
+  --glass:rgba(250,253,255,.82);
+  --solid:#fff;
+  --soft:#edf5f8;
+  --shadow:0 3px 14px rgb(23 52 76 / 6%),0 1px 3px rgb(23 52 76 / 3%);
+  --column:864px;
+  --offset:96px;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  font:16px/1.62 Outfit,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-synthesis:style;
+  color:var(--ink);
+  background:var(--page);
+  -webkit-text-size-adjust:100%;
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --page:#0c151e;
+  --ink:#eef6ff;
+  --text:#c4d1da;
+  --muted:#a5b7c5;
+  --link:#8cd6ff;
+  --accent:#85cee9;
+  --line:rgba(180,213,229,.18);
+  --glass:rgba(17,31,42,.85);
+  --solid:#203443;
+  --soft:#172a37;
+  --shadow:0 5px 18px rgb(0 0 0 / 17%);
+}
+*,*::before,*::after { box-sizing:border-box }
+body,h1,h2,h3,p,pre,ol { margin:0 }
+body { -webkit-font-smoothing:antialiased; overflow-wrap:break-word }
+:root[lang=en] .zh,:root[lang=zh-CN] .en,:root:not(.js) .enhance,[hidden],.narrow { display:none!important }
+a,button { color:var(--link); cursor:pointer; -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+a { text-decoration:none; text-underline-offset:4px }
+button { border:0; background:none; padding:0; font:inherit }
+a:hover,button:hover { text-decoration:underline; text-underline-offset:4px }
+:focus-visible { outline:2px solid var(--accent); outline-offset:4px }
+::selection { background:#b8e3fa; color:#112536 }
+svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round; flex:none }
+.skip { position:fixed; z-index:30; background:var(--solid); left:15px; top:-100px; padding:10px }
+.skip:focus { top:12px }
+#field { position:absolute; inset:0 0 auto; height:780px; width:100%; z-index:-1; pointer-events:none }
+.reading-progress { position:fixed; inset:0 0 auto; height:2px; background:var(--accent); transform-origin:left; transform:scaleX(0); pointer-events:none; z-index:20 }
+.glass-header {
+  position:fixed; inset:20px 4% auto; z-index:10;
+  display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+  max-width:1220px; margin:auto; pointer-events:none;
+}
+.glass-header>* { pointer-events:auto }
+.monogram { justify-self:start; font-weight:700; font-size:29px; line-height:1.3; letter-spacing:-.07em; color:var(--ink) }
+.monogram span { color:var(--accent) }
+.glass-nav,.tools,.filters {
+  display:flex; align-items:center; border:1px solid var(--line); background:var(--glass);
+  border-radius:99px; box-shadow:var(--shadow);
+  -webkit-backdrop-filter:blur(18px) saturate(140%); backdrop-filter:blur(18px) saturate(140%);
+}
+.glass-nav { position:relative; padding:5px }
+.glass-nav a,.tools button,.filters button {
+  display:grid; place-items:center; color:var(--muted); font-size:14px; font-weight:500;
+  padding:0 18px; height:39px; border-radius:99px; white-space:nowrap;
+}
+.glass-nav a { position:relative }
+:root:not(.js) .glass-nav a[aria-current] { background:var(--soft) }
+:root:not(.js) .indicator { display:none }
+.glass-nav a[aria-current],.glass-nav a:hover,.tools button:hover,.filters button:hover { color:var(--ink) }
+.glass-header a:hover,.tools button:hover,.filters button:hover { text-decoration:none }
+.indicator,.filters button[aria-pressed=true] { background:var(--solid); box-shadow:0 1px 6px #112b4120,inset 0 0 0 1px var(--line); color:var(--ink) }
+.indicator { border-radius:99px; position:absolute; left:0; top:5px; height:calc(100% - 10px); transition:width .25s ease,transform .3s cubic-bezier(.2,.8,.2,1) }
+.tools { justify-self:end; padding:2px 4px; gap:3px }
+.tools button { color:var(--ink); width:40px; padding:0 }
+.tools button:hover { background:var(--soft) }
+#language { width:44px; font-size:13px }
+#appearance svg { grid-area:1/1 }
+.sun,[data-theme=dark] .moon { display:none }
+[data-theme=dark] .sun { display:block }
+
+/* Portrait and academic biography */
+main { width:min(var(--column),90%); margin:auto; padding-top:115px }
+main section,main article { scroll-margin-top:var(--offset) }
+section { margin-bottom:48px }
+.profile { display:grid; grid-template-columns:268px minmax(0,1fr); gap:5%; align-items:center; scroll-margin-top:140px; margin-bottom:42px }
+.contact { grid-area:1/1; min-width:0 }
+.portrait { width:100%; height:auto; display:block; border-radius:20px }
+.portrait-dock {
+  display:flex; align-items:center; container-type:inline-size;
+  margin:12px auto 0; padding:0 5px; height:38px; border-radius:24px;
+  background:var(--glass); border:1px solid var(--line); box-shadow:var(--shadow);
+}
+.portrait-dock a { position:relative; flex:1 0 auto; display:flex; align-items:center; justify-content:center; height:100%; font-size:13px; font-weight:500; white-space:nowrap }
+.portrait-dock a+a::before { content:""; position:absolute; left:0; width:1px; height:14px; background:var(--line) }
+@container (max-width:238px) {
+  .portrait-dock a { font-size:12px }
+}
+.email-list,.mail-list { display:flex; align-items:center; justify-content:center; white-space:nowrap }
+.email-list { gap:10px; margin-top:6px; font-size:13px }
+.email-pair { display:flex; align-items:center }
+.email-pair a { color:var(--text); letter-spacing:-.01em }
+.copy-mail { display:grid; place-items:center; width:24px; height:29px; color:var(--muted); border-radius:50% }
+.copy-mail:hover { color:var(--link); background:var(--soft) }
+.copy-mail svg { width:15px; height:15px }
+.biography { min-width:0; grid-column:2; grid-row:1 }
+h1 { display:flex; align-items:baseline; gap:16px; font-size:clamp(39px,4.1vw,48px); font-weight:500; line-height:1.13; letter-spacing:-.045em }
+h1 span { white-space:nowrap }
+h1 [lang=zh-CN] { font-weight:500; color:var(--muted); font-size:.51em; letter-spacing:.075em }
+:root[lang=zh-CN] h1 [lang=zh-CN] { order:-1; font-size:.89em; color:var(--ink); letter-spacing:.03em; font-weight:600 }
+:root[lang=zh-CN] h1 [lang=en] { color:var(--muted); font-weight:400; font-size:.62em; letter-spacing:-.035em }
+.role { margin:10px 0 18px; font-size:16px; font-weight:500 }
+.separator { margin:0 4px; color:var(--muted) }
+p { color:var(--text); text-wrap:pretty }
+.introduction { display:grid; gap:10px; font-size:16.5px; line-height:1.63 }
+.introduction p.en {
+  text-align:justify; text-align-last:left;
+  -webkit-hyphens:auto; hyphens:auto; hyphenate-limit-chars:10 4 4;
+}
+.introduction a,.introduction time,.introduction .advisor,.introduction [lang=en] { white-space:nowrap }
+:root[lang=zh-CN] p:not([lang=en]) { line-height:1.84 }
+.join-link { display:inline-flex; align-items:center; gap:7px; margin-top:14px; font-size:15px; font-weight:500 }
+.join-link svg { width:17px; transition:transform .18s ease }
+.join-link:hover svg { transform:translateX(3px) }
+
+/* Research topics and illustrated papers */
+h2 { font-size:31px; font-weight:500; line-height:1.23; letter-spacing:-.035em }
+:root[lang=zh-CN] h2 { font-size:26px; letter-spacing:.025em; font-weight:600 }
+h3,strong { font-weight:600 }
+.topics,.education-list { margin-top:13px }
+.topics article { padding:11px 0; border-bottom:1px solid var(--line); display:grid; grid-template-columns:29% 1fr; gap:2%; align-items:baseline }
+.topics h3 { font-size:16px; font-weight:500 }
+.topics p { font-size:15.5px }
+.pub-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px }
+.filters { padding:4px; font-size:13px; box-shadow:none }
+.filters button { height:31px; padding-inline:14px; font-size:13px }
+.papers { margin-top:6px }
+.papers article {
+  position:relative; display:grid; grid-template-columns:26% minmax(0,1fr); gap:4.5%; align-items:center;
+  padding:26px 0; border-bottom:1px solid var(--line); isolation:isolate;
+}
+.papers article::before { content:""; position:absolute; inset:5px -18px; z-index:-1; border-radius:18px; background:var(--soft); opacity:0; transition:opacity .25s }
+.papers article:focus-within::before { opacity:.52 }
+@media (hover:hover) { .papers article:hover::before { opacity:.52 } }
+.figure {
+  display:grid; place-items:center; position:relative; background:white; border:1px solid #17375323;
+  border-radius:12px; overflow:hidden; cursor:zoom-in; aspect-ratio:1.45; padding:6px;
+}
+.figure img { width:100%; height:100%; object-fit:contain; min-width:0; min-height:0; display:block; transition:transform .24s }
+.figure svg { position:absolute; bottom:5px; right:5px; width:26px; height:26px; padding:5px; border-radius:8px; color:#173953; background:#ffffffee; outline:1px solid #1a39521f; opacity:0 }
+.figure:is(:hover,:focus-visible) img { transform:scale(1.025) }
+.figure:is(:hover,:focus-visible) svg { opacity:1 }
+.paper-main { min-width:0; font-size:14px }
+.venue { color:var(--link); font-weight:600; display:flex; gap:6px; font-size:13px; align-items:baseline; margin-bottom:4px }
+.venue time { color:var(--muted); font-weight:400; font-variant-numeric:tabular-nums }
+.paper-main h3 { font-size:18px; line-height:1.35; letter-spacing:-.014em; text-wrap:pretty }
+.paper-main h3 a { color:var(--ink) }
+.authors { margin-top:6px }
+.authors strong { color:var(--ink) }
+.source { color:var(--muted); font-size:13.5px }
+.resources { display:flex; align-items:center; margin-top:5px; gap:17px; flex-wrap:wrap; font-weight:500; line-height:2 }
+.resources a,.resources button { display:inline-flex; align-items:center; min-height:28px }
+
+/* Experience and contact */
+.education-list { list-style:none; padding:0 }
+.education-list li { display:grid; position:relative; grid-template-columns:1fr auto; align-items:baseline; gap:1px 15px; padding:11px 0 11px 26px }
+.education-list li::before { position:absolute; content:""; top:20px; left:2px; width:9px; height:9px; border-radius:50%; border:2px solid var(--accent); background:var(--page) }
+.education-list li:first-child::before { background:var(--accent) }
+.education-list li:not(:last-child)::after { content:""; position:absolute; left:6px; top:29px; bottom:-20px; border-left:1px solid var(--line) }
+.education-list strong { font-weight:500; font-size:17px }
+.institution { grid-area:2/1/3/-1; font-size:15px; color:var(--text) }
+.period { grid-area:1/2; color:var(--muted); font:13px/1.6 var(--mono); white-space:nowrap }
+.funding-list,.student-list { margin-top:9px; padding-left:1.45rem }
+.funding-list li,.student-list li { padding-left:4px; break-inside:avoid }
+.funding-list li::marker,.student-list li::marker { color:var(--muted); font-weight:500 }
+.funding-list li { padding-block:13px }
+.funding-list li+li { border-top:1px solid var(--line) }
+.funding-list li:last-child { padding-bottom:0 }
+.funding-list h3 { font-size:17px; line-height:1.45; text-wrap:balance }
+.funding-list h3 .zh { word-break:keep-all }
+.funding-details,.funding-terms { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:4px 16px }
+.funding-details { margin-top:5px; color:var(--text); font-size:15px }
+.funding-amount { min-width:7em; text-align:right; color:var(--ink); font-weight:500; white-space:nowrap }
+:root[lang=zh-CN] .funding-amount { min-width:4em }
+.student-list { padding-top:3px }
+.student-list li+li { margin-top:9px }
+#students { margin-bottom:0 }
+#students > p { margin-top:14px }
+#students p.zh { word-break:keep-all; text-wrap:balance }
+#students p.zh :is(strong,span) { white-space:nowrap }
+#students a { font-weight:500; white-space:nowrap }
+footer { position:relative; isolation:isolate; margin-top:20px; padding:145px 5% 30px; color:white; background:linear-gradient(var(--page),#24506a 46%,#0b2236); text-align:center }
+#landscape { position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none }
+.footer-main h2 { color:white; font-size:36px; font-weight:500 }
+.mail-list { gap:12px; margin:18px auto 20px }
+.footer-main .mail { display:inline-flex; justify-content:center; gap:10px; align-items:center; padding:9px 21px; border-radius:30px; border:1px solid #ffffff6b; background:#0e324e6b; backdrop-filter:blur(12px); color:white }
+.official { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 23px; font-size:14px }
+footer a { color:inherit }
+footer a:hover { text-decoration:underline }
+footer :focus-visible { outline-color:white }
+.signature { display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:center; max-width:1140px; margin:65px auto 0; padding-top:14px; font-size:13px; border-top:1px solid #ffffff38 }
+.signature > span { justify-self:start }
+.signature .top { justify-self:end }
+.attribution { display:flex; align-items:center; justify-content:center; white-space:nowrap }
+.source-link { position:relative; display:grid; place-items:center; width:44px; height:44px; border-radius:50% }
+.source-link svg { width:24px; height:24px; fill:currentColor; stroke:none }
+.source-link:is(:hover,:focus-visible) { background:#ffffff1a }
+.source-link::after {
+  content:attr(aria-label); position:absolute; bottom:calc(100% + 5px); left:50%;
+  transform:translateX(-50%); white-space:nowrap; color:#112536; background:white;
+  padding:5px 11px; border-radius:7px; line-height:1.55; font-size:13px;
+  box-shadow:0 2px 10px #03192b40; pointer-events:none; display:none;
+}
+.source-link:focus-visible::after { display:block }
+@media (hover:hover) { .source-link:hover::after { display:block } }
+
+/* Figure viewer and citation dialog */
+body:has(dialog[open]) { overflow:hidden }
+dialog { background:var(--solid); color:var(--ink); padding:24px; width:min(640px,92%); max-width:none; max-height:92dvh; border:1px solid var(--line); border-radius:20px; box-shadow:0 22px 90px #03192b44 }
+dialog::backdrop { background:#06172399; backdrop-filter:blur(5px) }
+dialog h2,:root[lang=zh-CN] dialog h2 { font-size:22px; font-weight:500; letter-spacing:-.01em }
+#original { margin-left:auto; font-size:14px; white-space:nowrap }
+.dialog-head,.dialog-actions,.figure-actions { display:flex; gap:15px; align-items:center; justify-content:space-between }
+dialog button { font-size:14px; min-height:34px; white-space:nowrap }
+dialog form { margin:0 }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:16px; margin:15px 0; font:13px/1.65 var(--mono); max-height:52dvh; overflow:auto; background:var(--soft); border-radius:10px }
+#copy-bib { background:var(--ink); color:var(--page); border-radius:24px; padding:6px 18px }
+#lightbox { width:min(1090px,94vw) }
+.image-area { margin-block:12px; background:white; border-radius:10px; padding:8px }
+.image-area img { display:block; width:100%; max-height:58dvh; object-fit:contain }
+#figure-caption { font-size:15px; margin-bottom:12px }
+#figure-index,.dialog-actions { font-size:14px; color:var(--muted) }
+#notice:not(:empty) { position:fixed; bottom:30px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--page); padding:10px 20px; border-radius:30px; font-size:14px; z-index:30 }
+
+@media (max-width:960px) {
+  .glass-nav a { padding:0 13px }
+  .profile { gap:4% }
+  .role { font-size:15px }
+  .introduction { font-size:16px }
+  .topics article { grid-template-columns:230px 1fr; gap:18px }
+  .funding-details { flex-direction:column }
+  .funding-terms { width:100% }
+  .funding-amount { min-width:0 }
+  #field { visibility:hidden }
+  .signature { max-width:720px }
+}
+@media (max-width:800px) {
+  .glass-header { inset:14px 3% auto }
+  .glass-nav a { padding:0 11px; font-size:13px }
+  .tools button,#language { width:33px }
+  .role .separator { display:none }
+  .role a { display:block }
+  .topics article { display:block; padding:12px 0 }
+  .topics h3 { margin-bottom:3px; font-weight:600 }
+  .portrait-dock { height:36px }
+  .papers article { grid-template-columns:29% minmax(0,1fr); gap:4% }
+}
+@media (max-width:700px) {
+  :root { --offset:83px }
+  .monogram { display:none }
+  .glass-header { grid-template-columns:auto auto; justify-content:center; column-gap:12px }
+  .glass-nav { padding:3px }
+  .indicator { top:3px; height:calc(100% - 6px) }
+  .glass-nav a { height:36px; padding:0 10px }
+  .tools button { height:36px }
+  main { width:min(520px,90%); padding-top:89px }
+  .profile { display:flex; flex-direction:column; align-items:stretch; gap:0; margin-bottom:34px }
+  .biography { display:contents }
+  h1 { order:-3; font-size:clamp(33px,7.4vw,39px); justify-content:center; gap:13px }
+  .role { order:-2; margin:7px 0 16px; text-align:center; font-size:14px }
+  .role a { display:inline }
+  .role .separator { display:inline }
+  .contact { order:-1; margin-bottom:17px }
+  .portrait-frame { width:min(265px,78%); margin:auto }
+  .email-list { gap:14px; font-size:clamp(13px,4vw,14px) }
+  .copy-mail { width:28px; height:32px }
+  .portrait-dock { margin-top:10px }
+  .portrait { border-radius:18px }
+  .join-link { align-self:flex-start; margin-top:10px }
+  .introduction { line-height:1.6; gap:9px }
+  :root[lang=zh-CN] p:not([lang=en]) { line-height:1.75 }
+  h2 { font-size:27px }
+  :root[lang=zh-CN] h2 { font-size:23px }
+  section { margin-bottom:36px }
+  .topics { margin-top:5px }
+  .pub-heading { gap:15px }
+  .papers article { grid-template-columns:1fr; gap:15px; padding-block:22px }
+  .papers article::before { display:none }
+  .figure { width:100%; height:clamp(152px,45vw,232px); aspect-ratio:auto; padding:8px; grid-template-rows:100% }
+  .figure svg { opacity:1 }
+  .paper-main h3 { font-size:17px }
+  .resources { gap:21px }
+  .resources a,.resources button { min-height:34px }
+  .education-list { margin-top:8px }
+  .education-list li { padding-left:22px; grid-template-columns:1fr; gap:2px }
+  .education-list li::before { top:17px }
+  .education-list li:not(:last-child)::after { top:26px; bottom:-17px }
+  .period { grid-area:1/1; font-size:12px }
+  .institution { grid-area:3/1 }
+  .education-list strong { font-size:16px }
+  .funding-list,.student-list { margin-top:5px; padding-left:1.25rem }
+  .funding-list h3 { font-size:16px }
+  .funding-details { font-size:14px }
+  .funding-terms { column-gap:8px }
+  footer { padding-top:130px }
+  .signature { margin-top:49px }
+  dialog { padding:16px }
+  pre { font-size:12px; padding:12px }
+}
+@media (max-width:540px) {
+  .glass-header { inset:10px 2.6% auto; column-gap:6px; grid-template-columns:minmax(0,1fr) auto }
+  .wide { display:none }
+  .narrow { display:inline!important }
+  .glass-nav { justify-content:space-around }
+  .glass-nav a { flex:auto; padding:0 3px; font-size:clamp(11.5px,3.2vw,14px) }
+  :root[lang=zh-CN] .glass-nav a { font-size:14px }
+  .tools { padding:2px; gap:0 }
+  .tools button,#language { width:33px; font-size:12px }
+  .tools svg { width:17px; height:17px }
+  .role .separator { display:none }
+  .role a { display:block }
+  .dialog-head { gap:9px }
+  #original { font-size:13px }
+  :root[lang=zh-CN] dialog h2, dialog h2 { font-size:18px }
+  .filters { width:100% }
+  .filters button { flex:1; height:34px }
+  .mail-list { gap:8px; font-size:clamp(13px,3.7vw,16px) }
+  .footer-main .mail { gap:5px; padding-inline:3vw }
+  .official { flex-direction:column }
+  .signature { line-height:1.85; grid-template-columns:1fr 1fr; row-gap:5px }
+  .attribution { grid-column:1 / -1; grid-row:2 }
+  .signature .top { grid-column:2; grid-row:1 }
+  #notice:not(:empty) { text-align:center; min-width:max-content; max-width:95% }
+}
+@media (max-width:395px) {
+  .footer-main .mail span { display:none }
+  .glass-header { inset-inline:2% }
+  .glass-nav a { font-size:11.5px; padding-inline:2px }
+  .glass-nav { padding-inline:2px }
+  .tools button,#language { width:31px }
+}
+@media (max-width:374px) {
+  :root { --offset:107px }
+  .glass-header { grid-template-columns:1fr 1fr; inset:0; bottom:auto; padding:7px 4% 5px; background:var(--page); gap:3px }
+  .monogram { display:inline; font-size:23px }
+  .glass-nav { grid-area:2/1/3/-1 }
+  .tools button,#language { width:35px; height:28px }
+  .glass-nav a { font-size:12px }
+  main { padding-top:112px }
+  h1 { font-size:30px }
+  .funding-terms .period { font-family:inherit; font-variant-numeric:tabular-nums }
+  .filters button { padding:0 8px }
+  .contact { margin-bottom:10px }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { transition:none!important; animation:none!important }
+}
+@media print {
+  :root,:root[data-theme] { --page:white; --ink:black; --text:#222; --link:#164263; --muted:#444; --line:#ccc; color-scheme:light }
+  .glass-header,.enhance,.reading-progress,canvas,dialog,.join-link,.top,.footer-main,.figure svg { display:none!important }
+  main { width:100%; padding:0 }
+  section { margin-bottom:20px }
+  .profile { display:grid; grid-template-columns:230px 1fr; gap:30px; margin-bottom:26px }
+  .biography { display:block }
+  .contact { width:100% }
+  .portrait-dock { background:transparent; border:0; box-shadow:none; height:auto; flex-direction:column }
+  .portrait-dock a { color:black; height:auto }
+  .portrait-dock a+a::before { display:none }
+  .papers article,.papers article[hidden] { display:grid!important; grid-template-columns:24% 1fr; gap:24px; padding:14px 0 }
+  .figure { height:130px; aspect-ratio:auto }
+  article,.education-list li,#students { break-inside:avoid }
+  h2 { break-after:avoid }
+  footer { margin:0; padding:0; color:black; background:white }
+  .signature { margin-top:10px }
+}

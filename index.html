@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jingmeng Li 李景萌 | Minzu University of China</title>
+  <meta name="author" content="Jingmeng Li">
+  <meta name="description" content="Jingmeng Li founded the Multimodal Visual Cognition Lab (MVC Lab) at Minzu University of China and studies human-like vision in vision-language models.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    if (new URLSearchParams(location.search).get('lang') === 'zh') document.documentElement.lang = 'zh-CN';
+    try {
+      if (localStorage.getItem('jingmeng-appearance') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <!-- Design and implementation reference: Rongsheng Wang, https://github.com/w-r-s/w-r-s.github.io -->
+  <a class="skip" href="#about"><span class="en">Skip to content</span><span class="zh">跳至正文</span></a>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <header class="glass-header">
+    <a href="#about" class="monogram" aria-label="Jingmeng Li" data-zh-label="李景萌">JL<span>.</span></a>
+    <nav class="glass-nav" aria-label="Main navigation" data-zh-label="主导航">
+      <span class="indicator" aria-hidden="true"></span>
+      <a href="#about" aria-current="location"><span class="en">About</span><span class="zh">简介</span></a>
+      <a href="#research"><span class="en">Research</span><span class="zh">研究</span></a>
+      <a href="#publications"><span class="en"><span class="wide">Publications</span><span class="narrow">Papers</span></span><span class="zh">论文</span></a>
+      <a href="#education"><span class="en">Education</span><span class="zh">经历</span></a>
+      <a href="#students"><span class="en">Students</span><span class="zh">招生</span></a>
+    </nav>
+    <div class="tools enhance">
+      <button id="language" type="button" aria-label="切换为中文" data-zh-label="Switch to English"><span class="en" lang="zh-CN">中文</span><span class="zh" lang="en">EN</span></button>
+      <button id="appearance" type="button" aria-label="Dark mode" data-zh-label="深色模式" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14.1a9.3 9.3 0 1 1-11-11 8.2 8.2 0 0 0 11 11Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="academic-content">
+    <section class="profile" id="about" aria-labelledby="name">
+      <div class="biography">
+        <h1 id="name"><span lang="en">Jingmeng Li</span> <span lang="zh-CN">李景萌</span></h1>
+        <p class="role">
+          <span class="en">Lecturer &amp; Master’s Supervisor</span><span class="zh">讲师、硕士生导师</span>
+          <span class="separator" aria-hidden="true">·</span>
+          <a href="https://www.muc.edu.cn/" target="_blank" rel="noopener"><span class="en">Minzu University of China</span><span class="zh">中央民族大学</span></a>
+        </p>
+        <div class="introduction">
+          <p class="en">I earned my Ph.D. from the College of Computer Science and Artificial Intelligence at Fudan University in <time datetime="2025-12">December 2025</time>, under the supervision of <a href="https://faculty.fudan.edu.cn/weihui/zh_CN/index.htm" target="_blank" rel="noopener">Prof. Hui Wei</a>.</p>
+          <p class="zh">我于 <time datetime="2025-12">2025 年 12 月</time>在复旦大学计算与智能创新学院获得博士学位，<span class="advisor">师从<a href="https://faculty.fudan.edu.cn/weihui/zh_CN/index.htm" target="_blank" rel="noopener">危辉教授</a></span>。</p>
+          <p class="en">During my master’s and doctoral studies, I developed computational models of neural mechanisms in the primary visual cortex and investigated how Gestalt principles shape perceptual organization.</p>
+          <p class="zh">硕博期间，我对初级视觉皮层的神经机制进行计算建模，并研究格式塔原则在知觉组织中的作用。</p>
+          <p class="en">In <time datetime="2026-01">January 2026</time>, I joined Minzu University of China, where I founded the <strong>Multimodal Visual Cognition Lab (MVC Lab)</strong>. Our research explores how vision-language models can learn to perceive and interpret the visual world as humans do. Our <a href="#research">research interests</a> are outlined below.</p>
+          <p class="zh"><time datetime="2026-01">2026 年 1 月</time>，我加入中央民族大学，随后创立了<strong>多模态视觉认知实验室（MVC&nbsp;Lab）</strong>。我们基于视觉语言模型开展类人视觉（<span lang="en">human-like vision</span>）研究，<a href="#research">具体方向见下文</a>。</p>
+        </div>
+        <a href="#students" class="join-link"><span class="en">Prospective students</span><span class="zh">招生信息</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-5-5 5 5-5 5"/></svg>
+        </a>
+      </div>
+      <aside class="contact" aria-label="Contact and profiles" data-zh-label="联系方式与学术主页">
+        <div class="portrait-frame">
+          <img class="portrait" src="assets/touxiang3.png" width="1254" height="1254" alt="Jingmeng Li 李景萌">
+          <div class="portrait-dock">
+            <a href="https://scholar.google.com/citations?user=upEuNzAAAAAJ&amp;hl=zh-CN&amp;oi=ao" target="_blank" rel="noopener"><span class="en">Google Scholar</span><span class="zh">谷歌学术</span></a>
+            <a href="https://dblp.org/pid/301/6287.html" target="_blank" rel="noopener">DBLP</a>
+            <a href="https://github.com/Jingmeng-Li" target="_blank" rel="noopener" title="GitHub · Jingmeng-Li">GitHub</a>
+            <a href="https://ai.muc.edu.cn/info/1471/1841.htm" target="_blank" rel="noopener" aria-label="Faculty profile" data-zh-label="教师主页"><span class="en">Faculty</span><span class="zh">教师主页</span></a>
+          </div>
+        </div>
+        <div class="email-list">
+          <div class="email-pair">
+            <a href="mailto:jmli@muc.edu.cn">jmli@muc.edu.cn</a>
+            <button type="button" class="enhance copy-mail" id="copy-mail" aria-label="Copy Minzu University of China email address" data-zh-label="复制中央民族大学邮箱地址">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-9a2 2 0 0 0-2 2v9A1.5 1.5 0 0 0 4 15h1"/></svg>
+            </button>
+          </div>
+          <div class="email-pair">
+            <a href="mailto:jmli17@fudan.edu.cn">jmli17@fudan.edu.cn</a>
+            <button type="button" class="enhance copy-mail" id="copy-mail-fudan" aria-label="Copy Fudan University email address" data-zh-label="复制复旦大学邮箱地址">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15 5V4a1.5 1.5 0 0 0-1.5-1.5h-9a2 2 0 0 0-2 2v9A1.5 1.5 0 0 0 4 15h1"/></svg>
+            </button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="research" aria-labelledby="research-title">
+      <h2 id="research-title"><span class="en">Research Interests</span><span class="zh">研究方向</span></h2>
+      <div class="topics">
+        <article>
+          <h3><span class="en">Human-like Perception</span><span class="zh">类人感知</span></h3>
+          <p class="en">We compare how humans and VLMs process visual information to improve models’ perception of complex scenes.</p>
+          <p class="zh">我们比较人类和视觉语言模型如何处理视觉信息，以提升模型对复杂场景的感知能力。</p>
+        </article>
+        <article>
+          <h3><span class="en">Spatial Reasoning</span><span class="zh">空间推理</span></h3>
+          <p class="en">We investigate how VLMs can better understand spatial relationships, reason about complex environments, and plan actions.</p>
+          <p class="zh">我们研究如何让视觉语言模型更好地理解空间关系，在复杂环境中推理并规划行动。</p>
+        </article>
+        <article>
+          <h3><span class="en">AI for EDA</span><span class="zh">面向电子设计自动化的人工智能</span></h3>
+          <p class="en">We explore how MLLMs can optimize placement and routing in the physical design of integrated circuits.</p>
+          <p class="zh">我们探索如何利用多模态大语言模型优化集成电路物理设计中的布局与布线。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="publications" aria-labelledby="pub-title">
+      <div class="pub-heading">
+        <h2 id="pub-title"><span class="en">Selected Publications</span><span class="zh">代表论文</span></h2>
+        <div class="filters enhance" role="group" aria-label="Filter publications" data-zh-label="筛选论文">
+          <button type="button" data-filter="all" aria-pressed="true"><span class="en">All</span><span class="zh">全部</span></button>
+          <button type="button" data-filter="journal" aria-pressed="false"><span class="en">Journals</span><span class="zh">期刊</span></button>
+          <button type="button" data-filter="conference" aria-pressed="false"><span class="en">Conferences</span><span class="zh">会议</span></button>
+        </div>
+      </div>
+      <div class="papers">
+        <article id="ieee-tip" data-type="journal" data-venue="IEEE Transactions on Image Processing" data-doi="10.1109/TIP.2025.3562054" data-pages="2721--2736" data-volume="34">
+          <a class="figure" href="assets/ieee-tip.png" data-zh-label="放大查看：图 4　GPGrouper 整体框架，依次展示边缘表示、边缘连接和边缘分组。" aria-label="View figure. Figure 4. The GPGrouper framework for edge representation, edge connection, and edge grouping.">
+            <img src="assets/ieee-tip.png" loading="lazy" decoding="async" alt="Figure 4. The GPGrouper framework for edge representation, edge connection, and edge grouping." data-zh-alt="图 4　GPGrouper 整体框架，依次展示边缘表示、边缘连接和边缘分组。">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5"/></svg>
+          </a>
+          <div class="paper-main">
+            <div class="venue"><span>IEEE TIP</span><time>2025</time></div>
+            <h3 lang="en"><a href="https://pubmed.ncbi.nlm.nih.gov/40279221/" target="_blank" rel="noopener">Emergence Model of Perception With Global-Contour Precedence Based on Gestalt Theory and Primary Visual Cortex</a></h3>
+            <p class="authors" lang="en"><strong>Jingmeng Li</strong>, Hui Wei</p>
+            <p class="source" lang="en"><cite>IEEE Transactions on Image Processing</cite>, 34, pp. 2721–2736, 2025.</p>
+            <div class="resources">
+              <a href="https://pubmed.ncbi.nlm.nih.gov/40279221/" target="_blank" rel="noopener">PubMed</a>
+              <a href="https://doi.org/10.1109/TIP.2025.3562054" target="_blank" rel="noopener">DOI</a>
+              <button type="button" class="bib enhance" aria-haspopup="dialog">BibTeX</button>
+            </div>
+          </div>
+        </article>
+        <article id="mi-captcha" data-type="conference" data-venue="Proceedings of the AAAI Conference on Artificial Intelligence" data-doi="10.1609/aaai.v39i2.32128" data-pages="1383--1391" data-volume="39" data-number="2">
+          <a class="figure" href="assets/mi-captcha.png" data-zh-label="放大查看：HiMI 的生成流程，包括颜色量化和感知难度调节。" aria-label="View figure. The HiMI pipeline for color quantization and perceptual difficulty adjustment.">
+            <img src="assets/mi-captcha.png" loading="lazy" decoding="async" alt="The HiMI pipeline for color quantization and perceptual difficulty adjustment." data-zh-alt="HiMI 的生成流程，包括颜色量化和感知难度调节。">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5"/></svg>
+          </a>
+          <div class="paper-main">
+            <div class="venue"><span>AAAI</span><time>2025</time></div>
+            <h3 lang="en"><a href="https://ojs.aaai.org/index.php/AAAI/article/download/32128/34283" target="_blank" rel="noopener">MI-CAPTCHA: Enhance the Security of CAPTCHA Using Mooney Images</a></h3>
+            <p class="authors" lang="en"><strong>Jingmeng Li</strong>, Lukang Fu, Surun Yang, Hui Wei</p>
+            <p class="source" lang="en"><cite>Proceedings of the AAAI Conference on Artificial Intelligence</cite>, 39(2), pp. 1383–1391, 2025.</p>
+            <div class="resources">
+              <a href="https://ojs.aaai.org/index.php/AAAI/article/download/32128/34283" target="_blank" rel="noopener">PDF</a>
+              <a href="https://doi.org/10.1609/aaai.v39i2.32128" target="_blank" rel="noopener">DOI</a>
+              <button type="button" class="bib enhance" aria-haspopup="dialog">BibTeX</button>
+            </div>
+          </div>
+        </article>
+        <article id="hiei" data-type="conference" data-venue="Computer Vision – ECCV 2024" data-doi="10.1007/978-3-031-72751-1_8" data-pages="129--145">
+          <a class="figure" href="assets/hiei.png" data-zh-label="放大查看：自然图像与用于物体识别和定位的视觉涌现图像。" aria-label="View figure. Natural images and emerging images for object recognition and localization.">
+            <img src="assets/hiei.png" loading="lazy" decoding="async" alt="Natural images and emerging images for object recognition and localization." data-zh-alt="自然图像与用于物体识别和定位的视觉涌现图像。">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5"/></svg>
+          </a>
+          <div class="paper-main">
+            <div class="venue"><span>ECCV</span><time>2024</time></div>
+            <h3 lang="en"><a href="https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/04514.pdf" target="_blank" rel="noopener">HiEI: A Universal Framework for Generating High-quality Emerging Images from Natural Images</a></h3>
+            <p class="authors" lang="en"><strong>Jingmeng Li</strong>, Lukang Fu, Surun Yang, Hui Wei</p>
+            <p class="source" lang="en"><cite>Computer Vision – ECCV 2024</cite>, pp. 129–145, 2024.</p>
+            <div class="resources">
+              <a href="https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/04514.pdf" target="_blank" rel="noopener">PDF</a>
+              <a href="https://doi.org/10.1007/978-3-031-72751-1_8" target="_blank" rel="noopener">DOI</a>
+              <button type="button" class="bib enhance" aria-haspopup="dialog">BibTeX</button>
+            </div>
+          </div>
+        </article>
+        <article id="cviu" data-type="journal" data-venue="Computer Vision and Image Understanding" data-doi="10.1016/j.cviu.2023.103919" data-pages="103919" data-volume="240">
+          <a class="figure" href="assets/cviu.png" data-zh-label="放大查看：从纹理和亮度中提取表面信息的两个示例。" aria-label="View figure. Extracting surface features from texture and luminance.">
+            <img src="assets/cviu.png" loading="lazy" decoding="async" alt="Extracting surface features from texture and luminance." data-zh-alt="从纹理和亮度中提取表面信息的两个示例。">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5"/></svg>
+          </a>
+          <div class="paper-main">
+            <div class="venue"><span>CVIU</span><time>2024</time></div>
+            <h3 lang="en"><a href="https://doi.org/10.1016/j.cviu.2023.103919" target="_blank" rel="noopener">Emerging image generation with flexible control of perceived difficulty</a></h3>
+            <p class="authors" lang="en"><strong>Jingmeng Li</strong>, Hui Wei, Surun Yang, Lukang Fu</p>
+            <p class="source" lang="en"><cite>Computer Vision and Image Understanding</cite>, 240, Art. 103919, 2024.</p>
+            <div class="resources">
+              <a href="https://doi.org/10.1016/j.cviu.2023.103919" target="_blank" rel="noopener">DOI</a>
+              <button type="button" class="bib enhance" aria-haspopup="dialog">BibTeX</button>
+            </div>
+          </div>
+        </article>
+        <article id="cogsci-24" data-type="conference" data-venue="Proceedings of the 46th Annual Meeting of the Cognitive Science Society">
+          <a class="figure" href="assets/cogsci-24.png" data-zh-label="放大查看：使用穆尼图像进行物体识别和前景分离的实验任务。" aria-label="View figure. Mooney image tasks for object recognition and figure–ground segregation.">
+            <img src="assets/cogsci-24.png" loading="lazy" decoding="async" alt="Mooney image tasks for object recognition and figure–ground segregation." data-zh-alt="使用穆尼图像进行物体识别和前景分离的实验任务。">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5"/></svg>
+          </a>
+          <div class="paper-main">
+            <div class="venue"><span>CogSci</span><time>2024</time></div>
+            <h3 lang="en"><a href="https://escholarship.org/uc/item/33m2b8sw" target="_blank" rel="noopener">Make Use of Mooney Images to Distinguish between Machines and Humans</a></h3>
+            <p class="authors" lang="en"><strong>Jingmeng Li</strong>, Hui Wei</p>
+            <p class="source" lang="en"><cite>Proceedings of the 46th Annual Meeting of the Cognitive Science Society</cite>, 2024.</p>
+            <div class="resources">
+              <a href="https://escholarship.org/uc/item/33m2b8sw" target="_blank" rel="noopener"><span class="en">Paper</span><span class="zh">论文</span></a>
+              <button type="button" class="bib enhance" aria-haspopup="dialog">BibTeX</button>
+            </div>
+          </div>
+        </article>
+        <article id="cogsci-23" data-type="conference" data-venue="Proceedings of the 45th Annual Meeting of the Cognitive Science Society">
+          <a class="figure" href="assets/cogsci-23.png" data-zh-label="放大查看：根据观察者的判断，将斑点图像划分为两个区域。" aria-label="View figure. Two regions of a speckled image, divided according to observers’ responses.">
+            <img src="assets/cogsci-23.png" loading="lazy" decoding="async" alt="Two regions of a speckled image, divided according to observers’ responses." data-zh-alt="根据观察者的判断，将斑点图像划分为两个区域。">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5"/></svg>
+          </a>
+          <div class="paper-main">
+            <div class="venue"><span>CogSci</span><time>2023</time></div>
+            <h3 lang="en"><a href="https://arxiv.org/abs/2307.10194" target="_blank" rel="noopener">Important Clues that Facilitate Visual Emergence: Three Psychological Experiments</a></h3>
+            <p class="authors" lang="en"><strong>Jingmeng Li</strong>, Hui Wei</p>
+            <p class="source" lang="en"><cite>Proceedings of the 45th Annual Meeting of the Cognitive Science Society</cite>, 2023.</p>
+            <div class="resources">
+              <a href="https://arxiv.org/abs/2307.10194" target="_blank" rel="noopener">arXiv</a>
+              <button type="button" class="bib enhance" aria-haspopup="dialog">BibTeX</button>
+            </div>
+          </div>
+        </article>
+        <article id="acm-tap" data-type="journal" data-venue="ACM Transactions on Applied Perception" data-doi="10.1145/3459999" data-volume="18" data-number="3" data-articleno="14" data-pages="1--21" data-bib-key="wei2021acmtap">
+          <a class="figure" href="assets/acm-tap.png" data-zh-label="放大查看：图 2　全局轮廓优先模型的三层框架。" aria-label="View figure. Figure 2. Three layers of the global contour precedence model.">
+            <img src="assets/acm-tap.png" loading="lazy" decoding="async" alt="Figure 2. The three layers of the model represent line segments, organize edges, and perceive global contours." data-zh-alt="图 2　全局轮廓优先模型的三层框架，分别对应线段表示、边缘组织和全局轮廓感知。">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5"/></svg>
+          </a>
+          <div class="paper-main">
+            <div class="venue"><span>ACM TAP</span><time>2021</time></div>
+            <h3 lang="en"><a href="https://dl.acm.org/doi/10.1145/3459999" target="_blank" rel="noopener">Computational Model for Global Contour Precedence Based on Primary Visual Cortex Mechanisms</a></h3>
+            <p class="authors" lang="en">Hui Wei, <strong>Jingmeng Li</strong></p>
+            <p class="source" lang="en"><cite>ACM Transactions on Applied Perception</cite>, 18(3), Art. 14, pp. 1–21, 2021.</p>
+            <div class="resources">
+              <a href="https://doi.org/10.1145/3459999" target="_blank" rel="noopener">DOI</a>
+              <button type="button" class="bib enhance" aria-haspopup="dialog">BibTeX</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" aria-labelledby="education-title">
+      <h2 id="education-title"><span class="en">Education &amp; Experience</span><span class="zh">教育背景与研究经历</span></h2>
+      <ol class="education-list">
+        <li>
+          <strong><span class="en">Ph.D. in Computer Science</span><span class="zh">工学博士（计算机科学）</span></strong>
+          <span class="institution"><span class="en">College of Computer Science and Artificial Intelligence, Fudan University</span><span class="zh">复旦大学计算与智能创新学院</span></span>
+          <span class="period"><time datetime="2021-09"><span class="en">Sep 2021</span><span class="zh">2021.09</span></time> – <time datetime="2025-12"><span class="en">Dec 2025</span><span class="zh">2025.12</span></time></span>
+        </li>
+        <li>
+          <strong><span class="en">Research Assistant</span><span class="zh">研究助理</span></strong>
+          <span class="institution"><span class="en">Cognitive Algorithm Modeling Laboratory, Fudan University</span><span class="zh">复旦大学认知算法模型实验室</span></span>
+          <span class="period"><time datetime="2020-07"><span class="en">Jul 2020</span><span class="zh">2020.07</span></time> – <time datetime="2021-09"><span class="en">Sep 2021</span><span class="zh">2021.09</span></time></span>
+        </li>
+        <li>
+          <strong><span class="en">M.S. in Computer Science</span><span class="zh">硕士（计算机科学）</span></strong>
+          <span class="institution"><span class="en">School of Computer Science, Fudan University</span><span class="zh">复旦大学计算机科学技术学院</span></span>
+          <span class="period"><time datetime="2017-09"><span class="en">Sep 2017</span><span class="zh">2017.09</span></time> – <time datetime="2020-06"><span class="en">Jun 2020</span><span class="zh">2020.06</span></time></span>
+        </li>
+        <li>
+          <strong><span class="en">B.S. in Computer Science</span><span class="zh">学士（计算机科学）</span></strong>
+          <span class="institution"><span class="en">Northwest A&amp;F University</span><span class="zh">西北农林科技大学</span></span>
+          <span class="period"><time datetime="2013-09"><span class="en">Sep 2013</span><span class="zh">2013.09</span></time> – <time datetime="2017-06"><span class="en">Jun 2017</span><span class="zh">2017.06</span></time></span>
+        </li>
+      </ol>
+    </section>
+
+    <section id="background" aria-labelledby="funding-title">
+      <h2 id="funding-title"><span class="en">Research Funding</span><span class="zh">科研项目</span></h2>
+      <ol class="funding-list">
+        <li>
+          <h3><span class="en">Trustworthy Perception in Deep Models Driven by Mechanisms of Visual Emergence</span><span class="zh">视觉涌现机理驱动的<wbr>深度模型可信感知研究</span></h3>
+          <div class="funding-details">
+            <span class="en">Young Scientists Fund, National Natural Science Foundation of China</span>
+            <span class="zh">国家自然科学基金青年基金项目</span>
+            <div class="funding-terms">
+              <span class="period"><time datetime="2027-01-01"><span class="en">1 Jan 2027</span><span class="zh">2027.1.1</span></time> – <time datetime="2029-12-31"><span class="en">31 Dec 2029</span><span class="zh">2029.12.31</span></time></span>
+              <span class="funding-amount"><span class="en">CNY 300,000</span><span class="zh">30万元</span></span>
+            </div>
+          </div>
+        </li>
+        <li>
+          <h3><span class="en">A Hierarchical Model of Situational Awareness Based on Predicted Popularity Trends</span><span class="zh">基于热度演化预测的<wbr>层级态势感知模型研究</span></h3>
+          <div class="funding-details">
+            <span class="en">Subproject, Provincial/Ministerial Key R&amp;D Program</span>
+            <span class="zh">省部级重点研发计划项目课题-子课题</span>
+            <div class="funding-terms">
+              <span class="period"><time datetime="2026-04-20"><span class="en">20 Apr 2026</span><span class="zh">2026.4.20</span></time> – <time datetime="2029-05-31"><span class="en">31 May 2029</span><span class="zh">2029.5.31</span></time></span>
+              <span class="funding-amount"><span class="en">CNY 1,000,000</span><span class="zh">100万元</span></span>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="students" aria-labelledby="students-title">
+      <h2 id="students-title"><span class="en">Prospective Students</span><span class="zh">招生信息</span></h2>
+      <p class="en">I currently supervise five master’s students and five undergraduates. Each year, I have <strong>5 openings for master’s students</strong>.</p>
+      <p class="zh">我目前指导 <span>5 名硕士研究生</span><wbr><span>和 5 名本科生</span>，每年有 <strong>5 个硕士招生名额</strong>。</p>
+      <ol class="student-list">
+        <li>
+          <p class="en">I look for students who are passionate about research, take initiative, and work with care and rigor.</p>
+          <p class="zh">热爱学术研究，有自驱力，做事严谨认真。</p>
+        </li>
+        <li>
+          <p class="en">You should know Python or C++, be familiar with PyTorch, and use large AI models effectively in research.</p>
+          <p class="zh">掌握 Python 或 C++，<span>熟悉 PyTorch</span>，能熟练使用大模型辅助科研。</p>
+        </li>
+        <li>
+          <p class="en">Strong logical reasoning skills and an interdisciplinary background are both assets.</p>
+          <p class="zh">出色的逻辑思维能力<wbr>和跨学科背景都是加分项。</p>
+        </li>
+      </ol>
+      <p class="en">If you’re interested in joining our group, please <a href="mailto:jmli@muc.edu.cn">email me</a>.</p>
+      <p class="zh">如果你对我们课题组感兴趣，<a href="mailto:jmli@muc.edu.cn">欢迎发邮件联系我</a>。</p>
+    </section>
+
+  </main>
+
+  <footer id="contact">
+    <canvas id="landscape" aria-hidden="true"></canvas>
+    <div class="footer-main">
+      <h2><span class="en">Get in touch</span><span class="zh">联系我</span></h2>
+      <div class="mail-list">
+        <a class="mail" href="mailto:jmli@muc.edu.cn">jmli@muc.edu.cn <span aria-hidden="true">↗</span></a>
+        <a class="mail" href="mailto:jmli17@fudan.edu.cn">jmli17@fudan.edu.cn <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="official">
+        <a href="https://ai.muc.edu.cn/info/1471/1841.htm" target="_blank" rel="noopener"><span class="en">Institute of Artificial Intelligence</span><span class="zh">人工智能研究院</span></a>
+        <a href="https://xingong.muc.edu.cn/info/1051/6095.htm" target="_blank" rel="noopener"><span class="en">School of Information Engineering</span><span class="zh">信息工程学院</span></a>
+      </div>
+    </div>
+    <div class="signature">
+      <span>© <span class="en">Jingmeng Li</span><span class="zh">李景萌</span></span>
+      <div class="attribution">
+        <span lang="en">Design and code adapted from</span>
+        <a class="source-link" href="https://github.com/w-r-s/w-r-s.github.io"
+           target="_blank" rel="noopener noreferrer" aria-label="Template source on GitHub" data-zh-label="模板源码">
+          <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/></svg>
+        </a>
+      </div>
+      <a class="top" href="#about"><span class="en">Back to top</span><span class="zh">回到顶部</span> ↑</a>
+    </div>
+  </footer>
+  <dialog id="citation" aria-labelledby="cite-title">
+    <div class="dialog-head">
+      <h2 id="cite-title">BibTeX</h2>
+      <form method="dialog"><button type="submit"><span class="en">Close</span><span class="zh">关闭</span></button></form>
+    </div>
+    <pre tabindex="0"></pre>
+    <div class="dialog-actions">
+      <span role="status"></span>
+      <button type="button" id="copy-bib"><span class="en">Copy BibTeX</span><span class="zh">复制引用</span></button>
+    </div>
+  </dialog>
+  <dialog id="lightbox" aria-labelledby="figure-title" aria-describedby="figure-caption">
+    <div class="dialog-head">
+      <h2 id="figure-title"></h2>
+      <a id="original" target="_blank" rel="noopener"><span class="en">Full size</span><span class="zh">查看原图</span> ↗</a>
+      <form method="dialog"><button type="submit" autofocus><span class="en">Close</span><span class="zh">关闭</span></button></form>
+    </div>
+    <div class="image-area"><img alt=""></div>
+    <p id="figure-caption"></p>
+    <div class="figure-actions">
+      <button type="button" id="previous"><span class="en">← Previous</span><span class="zh">← 上一张</span></button>
+      <span id="figure-index" role="status"></span>
+      <button type="button" id="next"><span class="en">Next →</span><span class="zh">下一张 →</span></button>
+    </div>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>
