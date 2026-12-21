@@ -8,7 +8,7 @@
   <meta name="description" content="Jingmeng Li founded the Multimodal Visual Cognition Lab (MVC Lab) at Minzu University of China and studies human-like vision in vision-language models.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261221-sun">
+  <link rel="stylesheet" href="style.css?v=20261221-clocks">
   <script>
     if (new URLSearchParams(location.search).get('lang') === 'zh') document.documentElement.lang = 'zh-CN';
     try {
@@ -338,18 +338,18 @@
             <div><dt><span class="en">Countries &amp; regions</span><span class="zh">国家和地区</span></dt><dd id="visit-regions"></dd></div>
           </dl>
         </div>
+        <div class="visit-times">
+          <div>
+            <span><span class="zh">世界时 </span>UTC</span>
+            <time id="visit-utc"><b></b> <small></small></time>
+          </div>
+          <div>
+            <span><span class="en">Beijing</span><span class="zh">北京时间</span></span>
+            <time id="visit-beijing"><b></b> <small></small></time>
+          </div>
+        </div>
         <div class="visit-plot">
           <div class="visit-world">
-            <div class="visit-times">
-              <div>
-                <span><span class="zh">世界时 </span>UTC</span>
-                <time id="visit-utc"><b></b> <small></small></time>
-              </div>
-              <div>
-                <span><span class="en">Beijing</span><span class="zh">北京时间</span></span>
-                <time id="visit-beijing"><b></b> <small></small></time>
-              </div>
-            </div>
             <div class="visit-map">
               <canvas class="visit-light" width="1000" height="460" aria-hidden="true"></canvas>
               <img src="assets/visitor-world.svg" width="1000" height="460" alt="">

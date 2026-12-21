@@ -399,7 +399,7 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:16px; margin:15px 0;
 .visit-period { padding:3px; background:var(--soft); border-radius:24px; gap:2px }
 .visit-period button { font-size:14px; padding:5px 15px; min-height:33px; color:var(--muted); border-radius:20px }
 .visit-period [aria-pressed=true] { background:var(--solid); color:var(--link); font-weight:600; box-shadow:var(--shadow) }
-.visit-panel { border:1px solid var(--line); border-radius:20px; padding:23px 26px 16px; background:var(--solid) }
+.visit-panel { container-type:inline-size; border:1px solid var(--line); border-radius:20px; padding:23px 26px 16px; background:var(--solid) }
 .visit-preview { margin-bottom:18px; flex-wrap:wrap; font-size:13px; line-height:1.45 }
 .visit-preview strong { border-radius:6px; padding:4px 9px; font-weight:500; color:var(--link); background:var(--soft) }
 .visit-preview.sample strong { background:#fcf0d5; color:#77510a }
@@ -408,16 +408,16 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:16px; margin:15px 0;
 .visit-counts>div+div { border-left:1px solid var(--line) }
 .visit-counts dt { font-size:14px; color:var(--muted) }
 .visit-counts dd { font-size:30px; font-weight:550; margin:3px 0 0; line-height:1.14; color:var(--ink) }
-.visit-plot { display:grid; grid-template-columns:minmax(0,1fr) 190px; gap:25px; align-items:center; margin:20px 0 16px }
+.visit-plot { display:grid; grid-template-columns:minmax(0,1fr) 190px; gap:25px; align-items:center; margin-bottom:16px }
 .visit-world { min-width:0; container-type:inline-size }
-.visit-times,.visit-times>div,.visit-key,.visit-colors,.visit-colors>span,#visit-sun { display:flex; align-items:center }
-.visit-times,.visit-key { justify-content:space-between; gap:6px; padding:0 1.4%; flex-wrap:wrap; color:var(--muted); font-size:13px }
-.visit-times { margin-bottom:12px; border-radius:10px; background:var(--soft); padding:8px 3% }
-.visit-times>div { gap:9px }
+.visit-times>div,.visit-key,.visit-colors,.visit-colors>span,#visit-sun { display:flex; align-items:center }
+.visit-times,.visit-key { color:var(--muted); font-size:13px }
+.visit-times { display:grid; grid-template-columns:repeat(2,1fr); max-width:595px; margin:20px auto 12px; padding:8px 0; border-radius:10px; background:var(--soft); text-align:center }
+.visit-times>div { justify-content:center; gap:9px }
 .visit-times time { display:flex; align-items:baseline; gap:8px }
 .visit-times b { color:var(--ink); font:500 15px/1.35 var(--mono) }
 .visit-times small { font-size:12px }
-.visit-key { margin-top:9px }
+.visit-key { justify-content:space-between; gap:6px; padding:0 1.4%; flex-wrap:wrap; margin-top:9px }
 #visit-sun { gap:7px; min-height:30px }
 #visit-sun::before { content:""; width:26px; height:15px; border-radius:10px; background:radial-gradient(circle at 7.5px 50%,#fff 5px,transparent 5.7px),#788994 }
 #visit-sun[aria-pressed=true]::before { background:radial-gradient(circle at 18.5px 50%,#fff 5px,transparent 5.7px),#097fa3 }
@@ -429,7 +429,7 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:16px; margin:15px 0;
 .visit-colors .dusk { --swatch:#aa8bed }
 .visit-colors .night { --swatch:#203958 }
 @container (max-width:465px) {
-  .visit-times { justify-content:space-around; padding:7px 2px; font-size:12px }
+  .visit-times { padding:7px 0; font-size:12px }
   .visit-times>div { flex-direction:column; gap:1px }
   .visit-times time { flex-direction:column; align-items:center; gap:0 }
   .visit-times b { font-size:16px }
@@ -485,7 +485,7 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:16px; margin:15px 0;
   .visit-counts dt { font-size:12px; min-height:2.7em; display:grid; align-items:center; line-height:1.3; padding-inline:2px; text-wrap:balance }
   .visit-counts dd { font-size:25px }
   .visit-heading { margin-bottom:13px }
-  .visit-plot { grid-template-columns:1fr; gap:18px; margin:21px 0 15px }
+  .visit-plot { grid-template-columns:1fr; gap:18px; margin-bottom:15px }
   .visit-rank h3 { font-size:14px }
   .visit-list.expanded { max-height:190px }
   .visit-list li { margin-bottom:8px }
