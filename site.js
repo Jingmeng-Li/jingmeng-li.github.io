@@ -69,8 +69,8 @@ function updateURL(name, value) {
 
 $('#language').addEventListener('click', () => {
   const edge = headerEdge() + 40;
-  const anchor = $$('main > section, .topics article, .papers article:not([hidden]), main ol > li')
-    .filter(node => node.getBoundingClientRect().top <= edge).at(-1) || sections[0];
+  const anchor = $$('main > section, .topics article, .papers article:not([hidden]), main ol:not(.visit-list) > li')
+    .filter(node => node.getClientRects().length && node.getBoundingClientRect().top <= edge).at(-1) || sections[0];
   const offset = anchor.getBoundingClientRect().top;
   const bottom = innerHeight + scrollY >= root.scrollHeight - 2 && scrollY > 0;
   root.lang = zh() ? 'en' : 'zh-CN';

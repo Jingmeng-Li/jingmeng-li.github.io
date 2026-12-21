@@ -16,6 +16,7 @@
     } catch {}
   </script>
   <script defer src="site.js"></script>
+  <script defer src="visitors.js"></script>
 </head>
 <body>
   <!-- Design and implementation reference: Rongsheng Wang, https://github.com/w-r-s/w-r-s.github.io -->
@@ -316,6 +317,57 @@
       <p class="zh">如果你对我们课题组感兴趣，<a href="mailto:jmli@muc.edu.cn">欢迎发邮件联系我</a>。</p>
     </section>
 
+    <section id="visitors" aria-labelledby="visitor-title" data-visit-api="https://jingmeng-visitors.jingmeng-li.workers.dev/visits" hidden>
+      <div class="visit-heading">
+        <h2 id="visitor-title"><span class="en">Visitor map</span><span class="zh">访客地图</span></h2>
+        <div class="visit-period" role="group" aria-label="Date range" data-zh-label="统计时段">
+          <button type="button" data-days="1" aria-pressed="false"><span class="en">Today</span><span class="zh">今天</span></button>
+          <button type="button" data-days="7" aria-pressed="false"><span class="en">7 days</span><span class="zh">近 7 天</span></button>
+          <button type="button" data-days="30" aria-pressed="true"><span class="en">30 days</span><span class="zh">近 30 天</span></button>
+        </div>
+      </div>
+      <div class="visit-panel">
+        <div class="visit-preview" hidden>
+          <strong></strong>
+          <button type="button" id="switch-sample" hidden></button>
+        </div>
+        <p class="visit-state" role="status"></p>
+        <div class="visit-data" hidden>
+          <dl class="visit-counts" aria-live="polite" aria-atomic="true">
+            <div><dt><span class="en">Visitors by IP</span><span class="zh">独立访客 IP</span></dt><dd id="visit-unique"></dd></div>
+            <div><dt><span class="en">Page views</span><span class="zh">页面浏览量</span></dt><dd id="visit-views"></dd></div>
+            <div><dt><span class="en">Countries &amp; regions</span><span class="zh">国家和地区</span></dt><dd id="visit-regions"></dd></div>
+          </dl>
+          <div class="visit-plot">
+            <div class="visit-map">
+              <img src="assets/visitor-world.svg" width="1000" height="460" alt="">
+              <div class="visit-markers"></div>
+              <div class="visit-tip" role="status" hidden></div>
+              <p class="visit-empty" hidden></p>
+            </div>
+            <div class="visit-rank">
+              <div class="visit-rank-head">
+                <h3><span class="en">Visitors by region</span><span class="zh">访客来源</span></h3>
+                <button type="button" id="visit-all" aria-expanded="false" aria-controls="visit-groups" hidden></button>
+              </div>
+              <ol id="visit-groups" class="visit-list"></ol>
+            </div>
+          </div>
+        </div>
+        <div class="visit-bottom">
+          <span class="visit-note"></span>
+          <button id="visit-retry" type="button" hidden><span class="en">Retry</span><span class="zh">重试</span></button>
+          <details class="visit-privacy">
+            <summary><span class="en">About these figures</span><span class="zh">统计与隐私说明</span></summary>
+            <p class="en">Each distinct IP counts once per period, in Beijing time. Shared networks and VPNs can affect both counts and locations. Dots show approximate network locations, not precise addresses. Unlocated visits are included in the totals.</p>
+            <p class="zh">按北京时间统计，所选时段内同一 IP 计为一位访客。共享网络、动态 IP 和代理会影响人数估算和定位。圆点代表网络的大致位置。无法定位的访问也计入总数。</p>
+            <p class="en">Cloudflare processes your IP to estimate your region. The analytics database stores a keyed digest of your IP, rounded coordinates, a region code and daily counts for up to 30 calendar days. It does not store your full IP address. You can exclude future visits from this browser.</p>
+            <p class="zh">Cloudflare 根据 IP 估算访问地区。统计库保留最近 30 个自然日的 IP 摘要、取整坐标、地区代码和每日访问次数，不保存完整 IP。可在此浏览器停用后续统计。</p>
+            <button type="button" id="visit-choice" hidden></button>
+          </details>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer id="contact">
