@@ -50,6 +50,104 @@
     const [x0,y0]=grid[i], [x1,y1]=grid[i+1];
     return [(500+(x0+(x1-x0)*(y-i)-500)*lon/180)/10,(y0+(y1-y0)*(y-i))/4.6];
   }
+
+  // Approximate solar coordinates from https://aa.usno.navy.mil/faq/sun_approx
+  const rad=Math.PI/180;
+  function sunlight(now) {
+    const days=(now-Date.UTC(2000,0,1,12))/86400000;
+    const anomaly=(357.529+0.98560028*days)*rad;
+    const mean=(280.459+0.98564736*days)%360*rad;
+    const longitude=mean+rad*(1.915*Math.sin(anomaly)+0.020*Math.sin(2*anomaly));
+    const tilt=(23.439-0.00000036*days)*rad;
+    const ra=Math.atan2(Math.cos(tilt)*Math.sin(longitude),Math.cos(longitude));
+    const declination=Math.asin(Math.sin(tilt)*Math.sin(longitude));
+    const hourAngle=2*Math.PI*(now%86400000/86400000-.5)+mean-ra;
+    return {declination,hourAngle};
+  }
+
+  // Index the two gradients by sin(solar altitude). The bright line is at
+  // 0°, with gold or violet on the twilight side down to the civil limit of -6°.
+  function skyColors(glow,edge) {
+    const stops=[
+      [-90,[18,39,67]],[-20,[36,62,95]],[-6,[64,86,126]],
+      [-3,glow],[-.5,glow],[0,[255,255,255]],[.5,edge],
+      [6,[210,232,248]],[55,[235,247,253]],[90,[235,247,253]]
+    ];
+    const colors=new Uint8ClampedArray(2049*3);
+    let from=0;
+    for(let i=1;i<stops.length;i++){
+      const [altitude,end]=stops[i], start=stops[i-1][1];
+      const to=Math.round(1024*(1+Math.sin(altitude*rad)));
+      for(let j=from;j<=to;j++){
+        const t=(j-from)/(to-from);
+        for(let k=0;k<3;k++) colors[3*j+k]=start[k]+t*(end[k]-start[k]);
+      }
+      from=to;
+    }
+    return colors;
+  }
+  const dawn=skyColors([255,189,86],[255,229,173]);
+  const dusk=skyColors([170,139,237],[222,209,255]);
+  const light=get('.visit-light'), sunSwitch=get('#visit-sun');
+  const ctx=light.getContext('2d');
+  const frame=ctx?.createImageData(light.width,light.height);
+  function paintSky(now) {
+    const {declination,hourAngle}=sunlight(now);
+    const pixels=frame.data;
+    // Invert the same projected grid as position(), one scan line at a time.
+    // This also handles polar day/night and curves crossing the date line.
+    for(let i=0;i<grid.length-1;i++){
+      const [x0,y0]=grid[i], [x1,y1]=grid[i+1];
+      for(let y=Math.ceil(y1);y<y0;y++){
+        const t=(y-y0)/(y1-y0);
+        const lat=(-65+5*(i+t))*rad;
+        const span=x0+(x1-x0)*t-500;
+        const a=Math.sin(lat)*Math.sin(declination), b=Math.cos(lat)*Math.cos(declination);
+        for(let x=Math.ceil(500-span);x<=500+span;x++){
+          const h=hourAngle+(x-500)*Math.PI/span;
+          const sinAlt=a+b*Math.cos(h);
+          const j=3*Math.round(1024*(1+sinAlt)), p=4*(y*frame.width+x);
+          // Near polar noon or midnight the two twilight arcs meet.
+          const mix=Math.abs(sinAlt)<.106 ? Math.max(0,Math.min(1,.5+3*Math.sin(h))) : 0;
+          for(let k=0;k<3;k++) pixels[p+k]=dawn[j+k]+mix*(dusk[j+k]-dawn[j+k]);
+          pixels[p+3]=255;
+        }
+      }
+    }
+    ctx.putImageData(frame,0,0);
+  }
+  const utc=get('#visit-utc'), beijing=get('#visit-beijing');
+  function showTime(element,stamp,zone){
+    const iso=new Date(stamp).toISOString();
+    element.dateTime=iso.slice(0,19)+zone;
+    element.firstElementChild.textContent=iso.slice(11,19);
+    const date=element.lastElementChild;
+    if(date.textContent!==iso.slice(0,10)) date.textContent=iso.slice(0,10);
+  }
+  let clockTimer, lastMinute;
+  function tick(){
+    clearTimeout(clockTimer);
+    if(document.hidden) return;
+    const now=Date.now(), minute=Math.floor(now/60000);
+    showTime(utc,now,'Z');
+    showTime(beijing,now+8*3600000,'+08:00');
+    if(!light.hidden && lastMinute!==minute){
+      paintSky(now);
+      lastMinute=minute;
+    }
+    clockTimer=setTimeout(tick,1000-Date.now()%1000);
+  }
+  light.hidden=!ctx;
+  get('.visit-key').hidden=!ctx;
+  sunSwitch.addEventListener('click',()=>{
+    light.hidden=!light.hidden;
+    sunSwitch.setAttribute('aria-pressed',String(!light.hidden));
+    get('.visit-colors').hidden=light.hidden;
+    tick();
+  });
+  document.addEventListener('visibilitychange',tick);
+  tick();
+
   function hideTip() {
     tip.hidden=true;
     panel.querySelectorAll('.active').forEach(element=>element.classList.remove('active'));
@@ -108,7 +206,6 @@
       list.append(row);
       rows.set(code,row);
     }
-    if (!countries.size) list.textContent=text('No visits yet','暂无访问');
     const sorted=cells.filter(c=>c.lat!=null && c.lon!=null).sort((a,b)=>a.visitors-b.visitors);
     const max=sorted.at(-1)?.visitors || 1;
     for (const cell of sorted) {
@@ -153,10 +250,13 @@
     choice.textContent=excluded?text('Include future visits','恢复后续访问统计'):text('Exclude future visits','停止统计此浏览器的后续访问');
     status.hidden=!!result;
     get('.visit-data').hidden=!result;
+    get('.visit-rank').hidden=!result;
+    get('.visit-markers').hidden=!result;
     retry.hidden=state!=='error';
     if (wasHidden && location.hash==='#visitors') requestAnimationFrame(()=>panel.scrollIntoView());
     if(result) draw(result.cells);
     else {
+      hideTip();
       get('.visit-note').textContent='';
       status.textContent=state==='error'?text('Visitor statistics unavailable','暂时无法加载访问统计'):text('Loading visitor statistics…','正在加载访问统计…');
     }

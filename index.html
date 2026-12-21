@@ -8,7 +8,7 @@
   <meta name="description" content="Jingmeng Li founded the Multimodal Visual Cognition Lab (MVC Lab) at Minzu University of China and studies human-like vision in vision-language models.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261221-sun">
   <script>
     if (new URLSearchParams(location.search).get('lang') === 'zh') document.documentElement.lang = 'zh-CN';
     try {
@@ -16,7 +16,7 @@
     } catch {}
   </script>
   <script defer src="site.js"></script>
-  <script defer src="visitors.js"></script>
+  <script defer src="visitors.js?v=20261221-sun"></script>
 </head>
 <body>
   <!-- Design and implementation reference: Rongsheng Wang, https://github.com/w-r-s/w-r-s.github.io -->
@@ -331,26 +331,52 @@
           <strong></strong>
           <button type="button" id="switch-sample" hidden></button>
         </div>
-        <p class="visit-state" role="status"></p>
         <div class="visit-data" hidden>
           <dl class="visit-counts" aria-live="polite" aria-atomic="true">
             <div><dt><span class="en">Visitors by IP</span><span class="zh">独立访客 IP</span></dt><dd id="visit-unique"></dd></div>
             <div><dt><span class="en">Page views</span><span class="zh">页面浏览量</span></dt><dd id="visit-views"></dd></div>
             <div><dt><span class="en">Countries &amp; regions</span><span class="zh">国家和地区</span></dt><dd id="visit-regions"></dd></div>
           </dl>
-          <div class="visit-plot">
+        </div>
+        <div class="visit-plot">
+          <div class="visit-world">
+            <div class="visit-times">
+              <div>
+                <span><span class="zh">世界时 </span>UTC</span>
+                <time id="visit-utc"><b></b> <small></small></time>
+              </div>
+              <div>
+                <span><span class="en">Beijing</span><span class="zh">北京时间</span></span>
+                <time id="visit-beijing"><b></b> <small></small></time>
+              </div>
+            </div>
             <div class="visit-map">
+              <canvas class="visit-light" width="1000" height="460" aria-hidden="true"></canvas>
               <img src="assets/visitor-world.svg" width="1000" height="460" alt="">
               <div class="visit-markers"></div>
               <div class="visit-tip" role="status" hidden></div>
-              <p class="visit-empty" hidden></p>
             </div>
-            <div class="visit-rank">
+            <div class="visit-key" hidden>
+              <button type="button" id="visit-sun" aria-pressed="true">
+                <span class="en">Day &amp; night</span><span class="zh">实时晨昏线</span>
+              </button>
+              <div class="visit-colors">
+                <span class="dawn"><span class="en">Dawn</span><span class="zh">晨光</span></span>
+                <span class="day"><span class="en">Day</span><span class="zh">白昼</span></span>
+                <span class="dusk"><span class="en">Dusk</span><span class="zh">暮光</span></span>
+                <span class="night"><span class="en">Night</span><span class="zh">夜晚</span></span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <p class="visit-state" role="status"></p>
+            <div class="visit-rank" hidden>
               <div class="visit-rank-head">
                 <h3><span class="en">Visitors by region</span><span class="zh">访客来源</span></h3>
                 <button type="button" id="visit-all" aria-expanded="false" aria-controls="visit-groups" hidden></button>
               </div>
               <ol id="visit-groups" class="visit-list"></ol>
+              <p class="visit-empty" hidden></p>
             </div>
           </div>
         </div>
@@ -359,6 +385,8 @@
           <button id="visit-retry" type="button" hidden><span class="en">Retry</span><span class="zh">重试</span></button>
           <details class="visit-privacy">
             <summary><span class="en">About these figures</span><span class="zh">统计与隐私说明</span></summary>
+            <p class="en">The line marks where the Sun is on the horizon. Gold shows dawn and violet shows dusk. The map uses your device clock and updates every minute, regardless of the selected date range.</p>
+            <p class="zh">晨昏线表示太阳位于地平线的位置，金色表示晨光，紫色表示暮光。昼夜分布根据设备时间每分钟更新，不受访客统计时段影响。</p>
             <p class="en">Each distinct IP counts once per period, in Beijing time. Shared networks and VPNs can affect both counts and locations. Dots show approximate network locations, not precise addresses. Unlocated visits are included in the totals.</p>
             <p class="zh">按北京时间统计，所选时段内同一 IP 计为一位访客。共享网络、动态 IP 和代理会影响人数估算和定位。圆点代表网络的大致位置。无法定位的访问也计入总数。</p>
             <p class="en">Cloudflare processes your IP to estimate your region. The analytics database stores a keyed digest of your IP, rounded coordinates, a region code and daily counts for up to 30 calendar days. It does not store your full IP address. You can exclude future visits from this browser.</p>
