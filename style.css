@@ -132,9 +132,25 @@ p { color:var(--text); text-wrap:pretty }
 .introduction a,.introduction time,.introduction .advisor { white-space:nowrap }
 .introduction p.zh [lang=en] { hyphens:none }
 :root[lang=zh-CN] p:not([lang=en]) { line-height:1.84 }
-.join-link { display:inline-flex; align-items:center; gap:7px; margin-top:14px; font-size:15px; font-weight:500 }
+.join-link { display:inline-flex; align-items:center; gap:7px; font-size:15px; font-weight:500 }
 .join-link svg { width:17px; transition:transform .18s ease }
 .join-link:hover svg { transform:translateX(3px) }
+.profile-actions { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:12px }
+.lab-logo { display:grid; align-items:center; width:min(40%,148px); min-height:44px; cursor:zoom-in; border-radius:6px }
+.mvcl-color,.mvcl-dark { display:block; width:100%; height:auto }
+.mvcl-dark { display:none }
+@media screen {
+  :root[data-theme=dark] .mvcl-color { display:none }
+  :root[data-theme=dark] .mvcl-dark { display:block }
+  :root[data-theme=dark] #lab-viewer { background:#031436 }
+}
+@media (min-width:861px) {
+  .biography { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center }
+  .profile-actions { display:contents }
+  .role,.introduction,.join-link { grid-column:1/-1 }
+  .join-link { justify-self:start; margin-top:14px }
+  .lab-logo { grid-area:1/2; width:clamp(145px,16vw,176px) }
+}
 
 /* Research topics and illustrated papers */
 h2 { font-size:31px; font-weight:500; line-height:1.23; letter-spacing:-.035em }
@@ -238,6 +254,9 @@ dialog h2,:root[lang=zh-CN] dialog h2 { font-size:22px; font-weight:500; letter-
 .dialog-head,.dialog-actions,.figure-actions { display:flex; gap:15px; align-items:center; justify-content:space-between }
 dialog button { font-size:14px; min-height:34px; white-space:nowrap }
 dialog form { margin:0 }
+#lab-viewer { width:min(760px,94%); padding:44px min(4vw,44px) }
+#lab-viewer button { position:absolute; top:6px; right:6px; display:grid; place-items:center; width:40px; height:40px; color:var(--ink); border-radius:50% }
+#lab-viewer button:hover { background:var(--soft) }
 pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:16px; margin:15px 0; font:13px/1.65 var(--mono); max-height:52dvh; overflow:auto; background:var(--soft); border-radius:10px }
 #copy-bib { background:var(--ink); color:var(--page); border-radius:24px; padding:6px 18px }
 #lightbox { width:min(1090px,94vw) }
@@ -291,7 +310,6 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:16px; margin:15px 0;
   .copy-mail { width:28px; height:32px }
   .portrait-dock { margin-top:10px }
   .portrait { border-radius:18px }
-  .join-link { align-self:flex-start; margin-top:10px }
   .introduction { line-height:1.6; gap:9px }
   :root[lang=zh-CN] p:not([lang=en]) { line-height:1.75 }
   h2 { font-size:27px }

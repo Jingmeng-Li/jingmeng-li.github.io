@@ -123,12 +123,20 @@ for (const paper of papers) {
     bib.scrollTop = 0;
   });
 }
-dialog.addEventListener('click', event => {
-  if (event.target !== dialog) return;
-  const rect = dialog.getBoundingClientRect();
-  if (event.clientX < rect.left || event.clientX > rect.right ||
-      event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+const labViewer = $('#lab-viewer');
+$('.lab-logo').addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || !labViewer.showModal) return;
+  event.preventDefault();
+  labViewer.showModal();
 });
+for (const modal of [dialog, viewer, labViewer]) {
+  modal.addEventListener('click', event => {
+    if (event.target !== modal) return;
+    const rect = modal.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
+  });
+}
 
 let noticeTimer;
 async function copyText(node, feedback) {
@@ -186,11 +194,6 @@ $('#next').addEventListener('click', () => showFigure(shown + 1));
 viewer.addEventListener('keydown', event => {
   if (event.key === 'ArrowRight') showFigure(shown + 1);
   if (event.key === 'ArrowLeft') showFigure(shown - 1);
-});
-viewer.addEventListener('click', event => {
-  if (event.target !== viewer) return;
-  const b = viewer.getBoundingClientRect();
-  if (event.clientX < b.left || event.clientX > b.right || event.clientY < b.top || event.clientY > b.bottom) viewer.close();
 });
 
 // Draw the marginal dot fields and the landscape only when their size or theme changes.

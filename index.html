@@ -8,14 +8,14 @@
   <meta name="description" content="Jingmeng Li founded the Multimodal Visual Cognition Lab (MVC Lab) at Minzu University of China and studies human-like vision in vision-language models.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261221-clocks">
+  <link rel="stylesheet" href="style.css?v=20261222-mvcl">
   <script>
     if (new URLSearchParams(location.search).get('lang') === 'zh') document.documentElement.lang = 'zh-CN';
     try {
       if (localStorage.getItem('jingmeng-appearance') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <script defer src="site.js"></script>
+  <script defer src="site.js?v=20261222-mvcl"></script>
   <script defer src="visitors.js?v=20261221-sun"></script>
 </head>
 <body>
@@ -57,9 +57,16 @@
           <p class="en">In <time datetime="2026-01">January 2026</time>, I joined Minzu University of China, where I founded the <strong>Multimodal Visual Cognition Lab (MVC Lab)</strong>. Our research explores how vision-language models can learn to perceive and interpret the visual world as humans do. We also study how AI can advance scientific discovery (AI4Science). Our <a href="#research">research interests</a> are outlined below.</p>
           <p class="zh"><time datetime="2026-01">2026 年 1 月</time>，我加入中央民族大学，随后创立了<strong>多模态视觉认知实验室（MVC&nbsp;Lab）</strong>。我们基于视觉语言模型开展类人视觉（<span lang="en">human-like vision</span>）研究，也探索如何利用人工智能推动科学发现（<span lang="en">AI4Science</span>）。<a href="#research">具体方向见下文</a>。</p>
         </div>
-        <a href="#students" class="join-link"><span class="en">Prospective students</span><span class="zh">招生信息</span>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-5-5 5 5-5 5"/></svg>
-        </a>
+        <div class="profile-actions">
+          <a href="#students" class="join-link"><span class="en">Prospective students</span><span class="zh">招生信息</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-5-5 5 5-5 5"/></svg>
+          </a>
+          <a class="lab-logo" href="assets/MVCL-v7-Full-Color.svg" aria-haspopup="dialog" aria-controls="lab-viewer"
+             aria-label="View the Multimodal Visual Cognition Lab (MVCL) logo" data-zh-label="放大查看多模态视觉认知实验室（MVCL）标志">
+            <img class="mvcl-color" src="assets/MVCL-v7-Compact-Color.svg" width="1420" height="352" alt="MVCL">
+            <img class="mvcl-dark" src="assets/MVCL-v7-Compact-Dark.svg" width="1420" height="352" alt="MVCL">
+          </a>
+        </div>
       </div>
       <aside class="contact" aria-label="Contact and profiles" data-zh-label="联系方式与学术主页">
         <div class="portrait-frame">
@@ -423,6 +430,15 @@
       <a class="top" href="#about"><span class="en">Back to top</span><span class="zh">回到顶部</span> ↑</a>
     </div>
   </footer>
+  <dialog id="lab-viewer" aria-label="Multimodal Visual Cognition Lab" data-zh-label="多模态视觉认知实验室">
+    <form method="dialog">
+      <button type="submit" aria-label="Close" data-zh-label="关闭" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </form>
+    <img class="mvcl-color" src="assets/MVCL-v7-Full-Color.svg" width="1840" height="580" alt="MVCL — Multimodal Visual Cognition Lab">
+    <img class="mvcl-dark" src="assets/MVCL-v7-Full-Dark.svg" width="1840" height="580" alt="MVCL — Multimodal Visual Cognition Lab">
+  </dialog>
   <dialog id="citation" aria-labelledby="cite-title">
     <div class="dialog-head">
       <h2 id="cite-title">BibTeX</h2>
