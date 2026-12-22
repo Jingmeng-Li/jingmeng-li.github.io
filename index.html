@@ -8,14 +8,14 @@
   <meta name="description" content="Jingmeng Li founded the Multimodal Visual Cognition Lab (MVC Lab) at Minzu University of China and studies human-like vision in vision-language models.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261222-mvcl-top">
+  <link rel="stylesheet" href="style.css?v=20261222-mvcl-about">
   <script>
     if (new URLSearchParams(location.search).get('lang') === 'zh') document.documentElement.lang = 'zh-CN';
     try {
       if (localStorage.getItem('jingmeng-appearance') === 'dark') document.documentElement.dataset.theme = 'dark';
     } catch {}
   </script>
-  <script defer src="site.js?v=20261222-mvcl"></script>
+  <script defer src="site.js?v=20261222-mvcl-about"></script>
   <script defer src="visitors.js?v=20261221-sun"></script>
 </head>
 <body>
@@ -24,8 +24,7 @@
   <div class="reading-progress" aria-hidden="true"></div>
   <canvas id="field" aria-hidden="true"></canvas>
   <header class="site-header">
-    <a class="lab-logo" href="assets/MVCL-v7-Compact-Color.svg" aria-haspopup="dialog" aria-controls="lab-viewer"
-       aria-label="View the Multimodal Visual Cognition Lab (MVCL) logo" data-zh-label="放大查看多模态视觉认知实验室（MVCL）标志">
+    <a class="lab-logo" href="#about" aria-label="MVCL · About Jingmeng Li" data-zh-label="MVCL · 李景萌个人简介">
       <img class="mvcl-color" src="assets/MVCL-v7-Compact-Color.svg" width="1420" height="352" alt="MVCL">
     </a>
     <div class="glass-header">
@@ -428,14 +427,6 @@
       <a class="top" href="#about"><span class="en">Back to top</span><span class="zh">回到顶部</span> ↑</a>
     </div>
   </footer>
-  <dialog id="lab-viewer" aria-label="Multimodal Visual Cognition Lab" data-zh-label="多模态视觉认知实验室">
-    <form method="dialog">
-      <button type="submit" aria-label="Close" data-zh-label="关闭" autofocus>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-    </form>
-    <img class="mvcl-color" src="assets/MVCL-v7-Compact-Color.svg" width="1420" height="352" alt="MVCL — Multimodal Visual Cognition Lab">
-  </dialog>
   <dialog id="citation" aria-labelledby="cite-title">
     <div class="dialog-head">
       <h2 id="cite-title">BibTeX</h2>

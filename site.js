@@ -123,13 +123,7 @@ for (const paper of papers) {
     bib.scrollTop = 0;
   });
 }
-const labViewer = $('#lab-viewer');
-$('.lab-logo').addEventListener('click', event => {
-  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || !labViewer.showModal) return;
-  event.preventDefault();
-  labViewer.showModal();
-});
-for (const modal of [dialog, viewer, labViewer]) {
+for (const modal of [dialog, viewer]) {
   modal.addEventListener('click', event => {
     if (event.target !== modal) return;
     const rect = modal.getBoundingClientRect();
